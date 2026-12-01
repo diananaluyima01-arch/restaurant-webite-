@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Diana Restaurant and Takeaway in Masaka City, Uganda. Delicious meals, snacks, pizza and refreshing drinks.">
+  <title>Diana Restaurant and Takeaway | Masaka City</title>
+  <style>
+    :root {
+      --brown: #2b1710;
+      --brown2: #43251a;
+      --gold: #d7a64b;
+      --cream: #fff8ed;
+      --paper: #fffdf8;
+      --text: #30231d;
+      --muted: #76685f;
+      --green: #218c55;
+      --shadow: 0 12px 35px rgba(43,23,16,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .topbar { background: var(--brown); color: #f8ead5; text-align: center; padding: 8px 15px; font-size: .88rem; }
+    header { background: rgba(255,253,248,.97); position: sticky; top: 0; z-index: 20; box-shadow: 0 3px 18px rgba(0,0,0,.07); }
+    .nav { max-width: 1180px; margin: auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; color: var(--brown); line-height: 1.1; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--brown); font-size: 1.3rem; }
+    .brand small { display: block; color: var(--muted); font-size: .68rem; letter-spacing: 2px; margin-top: 5px; }
+    .navlinks { display: flex; align-items: center; gap: 24px; font-size: .93rem; font-weight: 700; }
+    .navlinks a:hover { color: #a56e1d; }
+    .cart-button, .btn { border: 0; border-radius: 30px; padding: 12px 20px; background: var(--gold); color: var(--brown); font-weight: 800; }
+    .cart-button span { background: var(--brown); color: white; border-radius: 50%; padding: 2px 7px; margin-left: 5px; }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 1.7rem; color: var(--brown); }
+    .hero { min-height: 570px; display: flex; align-items: center; color: white; background: linear-gradient(90deg,rgba(25,12,7,.88),rgba(25,12,7,.42)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    .hero-inner { max-width: 1180px; width: 100%; margin: auto; padding: 80px 22px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 800; font-size: .82rem; }
+    h1 { font-family: Georgia, serif; font-size: clamp(2.7rem,6vw,5.2rem); line-height: 1.06; max-width: 700px; margin: 18px 0; }
+    .hero p { max-width: 550px; color: #f6eadc; font-size: 1.12rem; margin-bottom: 28px; }
+    .btn:hover, .cart-button:hover { background: #e8bd70; transform: translateY(-2px); }
+    .btn-outline { display: inline-block; border: 1px solid white; color: white; border-radius: 30px; padding: 11px 20px; margin-left: 10px; font-weight: 700; }
+    section { padding: 78px 22px; }
+    .container { max-width: 1180px; margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 38px; }
+    .section-heading .eyebrow { color: #a56e1d; }
+    h2 { font-family: Georgia, serif; font-size: clamp(2rem,4vw,3rem); color: var(--brown); margin: 8px 0; }
+    .section-heading p { color: var(--muted); max-width: 620px; margin: auto; }
+    .welcome { background: var(--cream); }
+    .welcome-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
+    .welcome-image { width: 100%; height: 390px; object-fit: cover; border-radius: 18px; box-shadow: var(--shadow); }
+    .welcome-copy p { color: var(--muted); margin: 15px 0 24px; }
+    .features { display: flex; flex-wrap: wrap; gap: 12px; }
+    .features span { background: white; padding: 10px 14px; border-radius: 30px; color: var(--brown2); font-weight: 700; font-size: .9rem; }
+    .menu-section { background: var(--paper); }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 30px; }
+    .filter-btn { border: 1px solid #e7d9c6; background: white; padding: 9px 17px; border-radius: 25px; color: var(--brown); font-weight: 700; }
+    .filter-btn.active, .filter-btn:hover { background: var(--brown); color: white; border-color: var(--brown); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .food-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transition: .2s; }
+    .food-card:hover { transform: translateY(-5px); }
+    .food-card img { width: 100%; height: 205px; object-fit: cover; display: block; }
+    .food-info { padding: 18px; }
+    .food-info h3 { color: var(--brown); font-size: 1.15rem; }
+    .food-info p { color: var(--muted); font-size: .9rem; min-height: 44px; margin: 7px 0 13px; }
+    .food-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { color: #a56e1d; font-weight: 900; font-size: 1.08rem; }
+    .add-btn { border: 0; border-radius: 22px; background: var(--brown); color: white; padding: 9px 14px; font-weight: 700; }
+    .add-btn:hover { background: #75432b; }
+    .promo { background: linear-gradient(110deg,rgba(35,17,10,.91),rgba(35,17,10,.55)),url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1600&q=85') center/cover; color: white; text-align: center; }
+    .promo h2 { color: white; }
+    .promo p { color: #f5e8d6; margin: 10px auto 22px; max-width: 600px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .gallery-grid img { width: 100%; height: 210px; object-fit: cover; border-radius: 13px; }
+    .contact { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+    .contact-card { background: white; padding: 28px; border-radius: 16px; box-shadow: var(--shadow); }
+    .contact-card p { margin: 12px 0; color: var(--muted); }
+    .contact-card strong { color: var(--brown); }
+    .contact-note { background: #fff8ed; border-left: 4px solid var(--gold); padding: 14px; border-radius: 6px; margin-top: 18px; color: var(--muted); }
+    footer { background: var(--brown); color: #f6eadc; padding: 35px 22px; text-align: center; }
+    footer strong { color: var(--gold); }
+    .footer-small { font-size: .85rem; color: #d7c4b2; margin-top: 8px; }
+    .cart-panel { position: fixed; top: 0; right: -440px; width: min(420px,100%); height: 100vh; background: white; z-index: 50; box-shadow: -10px 0 35px rgba(0,0,0,.18); padding: 24px; transition: right .3s; display: flex; flex-direction: column; }
+    .cart-panel.open { right: 0; }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .cart-head h2 { font-size: 1.7rem; margin: 0; }
+    .close-cart { border: 0; background: transparent; font-size: 1.8rem; }
+    .cart-items { overflow-y: auto; flex: 1; padding: 12px 0; }
+    .cart-row { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #eee; }
+    .cart-row small { color: var(--muted); display: block; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-controls button { border: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--cream); font-weight: 800; }
+    .cart-total { border-top: 1px solid #ddd; padding-top: 16px; }
+    .total-line { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 900; margin-bottom: 15px; }
+    .checkout-btn { width: 100%; background: var(--green); color: white; border: 0; border-radius: 30px; padding: 14px; font-weight: 800; }
+    .checkout-btn:hover { background: #176b40; }
+    .empty { text-align: center; color: var(--muted); padding: 45px 10px; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 40; }
+    .overlay.show { display: block; }
+    @media (max-width: 850px) {
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; background: white; padding: 22px; flex-direction: column; box-shadow: var(--shadow); }
+      .navlinks.show { display: flex; }
+      .menu-toggle { display: block; }
+      .welcome-grid, .contact-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 560px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 520px; }
+      .btn-outline { margin: 12px 0 0; }
+      section { padding: 58px 16px; }
+      .gallery-grid img { height: 155px; }
+      .welcome-image { height: 280px; }
+      .nav { padding: 12px 15px; }
+      .brand { font-size: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Welcome to Diana Restaurant and Takeaway · Masaka City, Uganda</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home">
+        <span class="brand-mark">D</span>
+        <span>DIANA RESTAURANT<small>AND TAKEAWAY</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Our Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      </div>
+      <button class="cart-button" id="openCart">Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Fresh food · Lovely moments</div>
+        <h1>Good Food,<br>Great Taste.</h1>
+        <p>Welcome to Diana Restaurant and Takeaway. Enjoy delicious meals, tasty snacks and refreshing drinks in Masaka City.</p>
+        <a class="btn" href="#menu">Explore Our Menu</a>
+        <a class="btn-outline" href="#contact">Find Us</a>
+      </div>
+    </section>
+
+    <section class="welcome" id="about">
+      <div class="container welcome-grid">
+        <img class="welcome-image" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85" alt="A table of freshly prepared food">
+        <div class="welcome-copy">
+          <div class="eyebrow">Welcome to Diana's</div>
+          <h2>Made with love, served with a smile.</h2>
+          <p>Diana Restaurant and Takeaway brings together tasty meals, satisfying snacks and refreshing drinks. Whether you are stopping by for a meal or taking food away, we look forward to serving you.</p>
+          <div class="features"><span>✦ Freshly prepared</span><span>✦ Great taste</span><span>✦ Takeaway available</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Taste something lovely</div>
+          <h2>Our Delicious Menu</h2>
+          <p>Choose your favourites and add them to your cart. All prices are in Ugandan Shillings (UGX).</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="meals">Meals</button>
+          <button class="filter-btn" data-filter="snacks">Snacks</button>
+          <button class="filter-btn" data-filter="pizza">Pizza</button>
+          <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container">
+        <div class="eyebrow">A little treat for you</div>
+        <h2>Good food makes every day better.</h2>
+        <p>Visit Diana Restaurant and Takeaway in Masaka City for tasty meals, snacks and drinks.</p>
+        <a class="btn" href="#menu">Order Your Favourite</a>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A feast for your eyes</div>
+          <h2>Food Gallery</h2>
+          <p>Take a look at some of the delicious food we love.</p>
+        </div>
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Freshly prepared meal">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burger and fries">
+          <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=80" alt="Pizza">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" alt="Samosas and snacks">
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">We would love to see you</div>
+          <h2>Visit or Contact Us</h2>
+          <p>Come hungry and leave happy!</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>DIANA RESTAURANT AND TAKEAWAY</h3>
+            <p>📍 <strong>Location:</strong> Masaka City, Uganda</p>
+            <p>🍽️ <strong>Services:</strong> Restaurant dining and takeaway</p>
+            <p>🥤 <strong>Menu:</strong> Meals, snacks, pizza and soft drinks</p>
+            <div class="contact-note">Add your exact street or landmark, phone number and opening hours here before publishing the website.</div>
+          </div>
+          <div class="contact-card">
+            <h3>Send us a message</h3>
+            <p>For orders and enquiries, contact the restaurant using the WhatsApp order button in your cart.</p>
+            <p><strong>Phone:</strong> Add restaurant phone number</p>
+            <p><strong>Opening hours:</strong> Add your opening and closing times</p>
+            <a class="btn" href="#menu">Browse Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>DIANA RESTAURANT AND TAKEAWAY</strong>
+    <div>Good Food, Great Taste, Happy Moments!</div>
+    <div class="footer-small">Masaka City, Uganda · © <span id="year"></span> Diana Restaurant. All rights reserved.</div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cart-head"><h2>Your Order</h2><button class="close-cart" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty">Your cart is empty. Add something delicious!</div></div>
+    <div class="cart-total">
+      <div class="total-line"><span>Total</span><span id="cartTotal">UGX 0</span></div>
+      <button class="checkout-btn" id="checkout">Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    // IMPORTANT: Replace this with the restaurant's WhatsApp number.
+    // Use country code and number only, e.g. 2567XXXXXXXX (no + sign or spaces).
+    const RESTAURANT_WHATSAPP = "2567XXXXXXXX";
+
+    const menuItems = [
+      {id:1,name:"Matooke and Meat",price:5000,category:"meals",desc:"A satisfying local favourite.",img:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"},
+      {id:2,name:"Chips and Chicken",price:15000,category:"meals",desc:"Golden chips served with tasty chicken.",img:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"},
+      {id:3,name:"Chips and Liver",price:12000,category:"meals",desc:"Crispy chips with a delicious liver serving.",img:"https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80"},
+      {id:4,name:"Chips and Chapati",price:10000,category:"meals",desc:"A filling combination of chips and chapati.",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"},
+      {id:5,name:"Chips and Beef",price:11000,category:"meals",desc:"Chips served with tasty beef.",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"},
+      {id:6,name:"Chapati",price:1000,category:"snacks",desc:"Soft, freshly prepared chapati.",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"},
+      {id:7,name:"Samosa",price:1000,category:"snacks",desc:"A tasty savoury snack.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"},
+      {id:8,name:"Pizza Serving",price:25000,category:"pizza",desc:"A delicious pizza serving to enjoy.",img:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80"},
+      {id:9,name:"Soft Drink",price:2000,category:"drinks",desc:"Refreshing soft drink. Edit this sample price to match your drinks.",img:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"},
+      {id:10,name:"Juice",price:3000,category:"drinks",desc:"Refreshing juice. Edit this sample price to match your drinks.",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80"}
+    ];
+
+    let cart = [];
+    const money = amount => "UGX " + amount.toLocaleString("en-UG");
+
+    function renderMenu(filter="all") {
+      const grid = document.getElementById("menuGrid");
+      const visibleItems = menuItems.filter(item => filter === "all" || item.category === filter);
+      grid.innerHTML = visibleItems.map(item => `
+        <article class="food-card">
+          <img src="${item.img}" alt="${item.name}" loading="lazy">
+          <div class="food-info">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="food-bottom">
+              <span class="price">${money(item.price)}</span>
+              <button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(product => product.id === id);
+      const existing = cart.find(product => product.id === id);
+      if (existing) existing.quantity++;
+      else cart.push({...item, quantity:1});
+      renderCart();
+      openCart();
+    }
+
+    function changeQuantity(id, amount) {
+      const item = cart.find(product => product.id === id);
+      if (!item) return;
+      item.quantity += amount;
+      if (item.quantity <= 0) cart = cart.filter(product => product.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsBox = document.getElementById("cartItems");
+      const count = cart.reduce((sum,item) => sum + item.quantity,0);
+      const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = money(total);
+      if (!cart.length) {
+        itemsBox.innerHTML = '<div class="empty">Your cart is empty. Add something delicious!</div>';
+        return;
+      }
+      itemsBox.innerHTML = cart.map(item => `
+        <div class="cart-row">
+          <div><strong>${item.name}</strong><small>${money(item.price)} each</small>
+            <div class="qty-controls">
+              <button onclick="changeQuantity(${item.id},-1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity(${item.id},1)">+</button>
+            </div>
+          </div>
+          <strong>${money(item.price * item.quantity)}</strong>
+        </div>`).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("open");
+      document.getElementById("overlay").classList.add("show");
+    }
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("open");
+      document.getElementById("overlay").classList.remove("show");
+    }
+
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+    document.getElementById("filters").addEventListener("click", event => {
+      const button = event.target.closest("button[data-filter]");
+      if (!button) return;
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      renderMenu(button.dataset.filter);
+    });
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Please add food items to your cart first.");
+        return;
+      }
+      if (RESTAURANT_WHATSAPP === "2567XXXXXXXX") {
+        alert("Please add the restaurant's WhatsApp number in the code before using WhatsApp ordering.");
+        return;
+      }
+      const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
+      let message = "Hello Diana Restaurant and Takeaway! I would like to place this order:%0A";
+      cart.forEach(item => {
+        message += `%0A${encodeURIComponent(item.name)} x ${item.quantity} = ${encodeURIComponent(money(item.price * item.quantity))}`;
+      });
+      message += `%0A%0ATotal: ${encodeURIComponent(money(total))}`;
+      window.open(`https://wa.me/${RESTAURANT_WHATSAPP}?text=${message}`, "_blank");
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("show");
+    });
+    document.querySelectorAll(".navlinks a").forEach(link => {
+      link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("show"));
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
